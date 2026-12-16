@@ -31,6 +31,8 @@ def local_only(route):
     url = route.request.url
     if url == "https://test.invalid/":
         route.fulfill(path=ROOT / "index.html")
+    elif url.startswith("https://test.invalid/assets/"):
+        route.fulfill(path=ROOT / "assets" / url.rsplit("/", 1)[1])
     else:
         route.abort()  # Simulate an unavailable ad CDN.
 
@@ -78,7 +80,12 @@ def exercise(page):
     }))""")
     page.reload()
     assert page.locator("#menu .portal-link").get_attribute("href") == PORTAL
+    check_layout(page, "#startBtn,.character,#menu .portal-link")
+    page.dispatch_event("#chooseAvi", "click")
+    assert page.get_attribute("#chooseAvi", "aria-pressed") == "true"
+    page.dispatch_event("#chooseKoko", "click")
     page.dispatch_event("#startBtn", "click")
+    check_layout(page, ".control,#pauseBtn,#soundBtn")
     assert page.evaluate("step(51)") == 1
     assert page.inner_text("#score") == "14"
     page.dispatch_event("#pauseBtn", "click")
@@ -109,11 +116,17 @@ def exercise(page):
     assert "נקודות" in page.inner_text("#overText")
     assert page.locator("#over .portal-link").get_attribute("href") == PORTAL
     check_layout(page, "#recordTag,#retryBtn,#changeBtn,#removeAdsBtn,#over .portal-link")
+    page.emulate_media(reduced_motion="reduce")
     page.dispatch_event("#retryBtn", "click")
     page.evaluate("step(1)")
     assert page.inner_text("#score") == "0"
     assert page.inner_text("#hearts") == "❤️❤️❤️"
     assert page.evaluate("JSON.parse(localStorage['barber-run-v1']).bestAvi") == 234
+    page.dispatch_event("#pauseBtn", "click")
+    page.dispatch_event("#quitBtn", "click")
+    assert page.evaluate("step(1)") == 0
+    assert page.is_visible("#menu")
+    assert page.get_attribute("#soundBtn", "aria-pressed") == "false"
 
 
 if __name__ == "__main__":
