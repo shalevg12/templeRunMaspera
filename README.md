@@ -27,7 +27,7 @@ https://shalevg12.github.io/templeRunMaspera/qr.html
 
 ## טכנולוגיה
 
-אתר סטטי יחיד ב-HTML, Canvas ו-JavaScript, ללא שרת או ספריית UI; טוען רק את סקריפט הפרסומות המשותף. תמונות הפנים והדמויות הוטמעו ב-HTML כדי שהמשחק יפעל גם כשהרשת איטית.
+המשחק סטטי ומבוסס על HTML, Canvas ו־JavaScript. יש לשמור את תיקיית `assets` לצד `index.html`. תמונות הפנים המקוריות מוטמעות ב־HTML. הקובץ `barbers.js` מחבר אותן לשכבות הלבוש ב־`costumes.svg`. הקובץ `sprint.js` מצייר את המסלול, המכשולים והדמויות לפי מצב המשחק. שמרו את הקריאות למחולל המספרים האקראיים ב־`index.html` כדי לשמר גם את סדר המכשולים אחרי פגיעה.
 
 ## פרטיות
 
@@ -46,3 +46,5 @@ python -m pip install playwright
 python -m playwright install chromium
 python tests/mobile.py
 ```
+
+להשוואה לשלב 2 מריצים `python tests/parity.py` עם היסטוריית Git הכוללת את `3d55b3f`. הבדיקה משחזרת את אותן פעולות בשתי הגרסאות ומשווה את מצב הריצה בכל פריים, גם במצב תנועה מופחתת.
